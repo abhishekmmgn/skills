@@ -6,7 +6,7 @@ description: implementation patterns for Gemini agents. Use this for coding ReAc
 # Gemini Agent Development Patterns
 
 ## Goal
-[cite_start]Implement robust agent loops and tool definitions using Python and standard agent frameworks[cite: 2891].
+Implement robust agent loops and tool definitions using Python and standard agent frameworks.
 
 ## 1. Defining Tools (Function Calling Pattern)
 To allow the model to use a tool, you must define its schema (signature) clearly.

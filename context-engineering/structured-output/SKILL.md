@@ -13,15 +13,15 @@ Generate reliable, machine-readable output (JSON/XML) for application integratio
 ### 1. Enforcing JSON Output
 * **Concept:** Explicitly instruct the model to return a specific data format rather than free text.
 * **Benefits:**
-    * [cite_start]**Consistency:** Returns data in the same style every time[cite: 849].
-    * [cite_start]**Focus:** Forces the model to stick to the requested data, reducing "chatter"[cite: 850].
-    * [cite_start]**Reduced Hallucinations:** The strict structure limits the model's ability to invent unverifiable text[cite: 847].
+    * **Consistency:** Returns data in the same style every time.
+    * **Focus:** Forces the model to stick to the requested data, reducing "chatter".
+    * **Reduced Hallucinations:** The strict structure limits the model's ability to invent unverifiable text.
 * **Example Prompt:**
-    > [cite_start]"Classify the following review. Return valid JSON only: { 'sentiment': 'POSITIVE' | 'NEGATIVE', 'score': number }" [cite: 246-260].
+    > "Classify the following review. Return valid JSON only: { 'sentiment': 'POSITIVE' | 'NEGATIVE', 'score': number }".
 
 ### 2. Working with Schemas (Input & Output)
-* [cite_start]**Input Blueprints:** You can provide a **JSON Schema** as *input* to give the model a "blueprint" of the expected data[cite: 872].
-* [cite_start]**Mechanism:** This defines expected fields (e.g., `release_date`), data types (e.g., `string`, `float`), and descriptions, helping the model understand relationships between data points [cite: 873-874].
+* **Input Blueprints:** You can provide a **JSON Schema** as *input* to give the model a "blueprint" of the expected data.
+* **Mechanism:** This defines expected fields (e.g., `release_date`), data types (e.g., `string`, `float`), and descriptions, helping the model understand relationships between data points.
 * **Example Schema Definition:**
     ```json
     {
@@ -34,10 +34,10 @@ Generate reliable, machine-readable output (JSON/XML) for application integratio
     ```
 
 ### 3. Handling Truncation (JSON Repair)
-* **The Problem:** JSON is verbose. [cite_start]If the output hits the token limit, the JSON object may be cut off (missing closing braces), making it invalid [cite: 861-863].
+* **The Problem:** JSON is verbose. If the output hits the token limit, the JSON object may be cut off (missing closing braces), making it invalid.
 * **The Solution:**
     * **Increase Token Limit:** Ensure the `max_tokens` setting is high enough for the data structure.
-    * [cite_start]**Use Tools:** Implement a library like `json-repair` in your application pipeline to automatically close broken tags and fix malformed objects [cite: 864-865].
+    * **Use Tools:** Implement a library like `json-repair` in your application pipeline to automatically close broken tags and fix malformed objects.
 
 ## Decision Matrix: Text vs. Structured
 | Task Type | Recommended Format |

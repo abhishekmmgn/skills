@@ -11,36 +11,36 @@ Transform transient conversation data into persistent, high-value "Memories" tha
 ## The Core Lifecycle (ETL for Agents)
 
 ### 1. Extraction (Signal vs. Noise)
-* [cite_start]**Concept:** Use an LLM to scan the raw session logs and extract only "meaningful" information, discarding pleasantries and filler [cite: 1730-1731].
-* **Method:** Define "Topic Definitions" (e.g., User Preferences, Goals, Facts). [cite_start]If the data doesn't fit a topic, do not create a memory [cite: 1691-1692].
+* **Concept:** Use an LLM to scan the raw session logs and extract only "meaningful" information, discarding pleasantries and filler.
+* **Method:** Define "Topic Definitions" (e.g., User Preferences, Goals, Facts). If the data doesn't fit a topic, do not create a memory.
 * **Technique:**
-    * [cite_start]**Schema-Based:** Extract specific fields (e.g., `{"food_preference": "vegan"}`) [cite: 1740-1741].
-    * [cite_start]**Natural Language:** Extract atomic statements (e.g., "The user prefers window seats") [cite: 1534-1535].
+    * **Schema-Based:** Extract specific fields (e.g., `{"food_preference": "vegan"}`).
+    * **Natural Language:** Extract atomic statements (e.g., "The user prefers window seats").
 
 ### 2. Consolidation (The Gardener)
-* **Concept:** "Self-editing" the knowledge base. [cite_start]New information must be merged with old information to prevent contradictions and duplicates [cite: 1693-1694].
+* **Concept:** "Self-editing" the knowledge base. New information must be merged with old information to prevent contradictions and duplicates.
 * **Operations:**
-    * [cite_start]**Create:** If the insight is novel[cite: 1824].
-    * [cite_start]**Update:** If the insight refines existing knowledge (e.g., "User likes spicy food" -> "User likes *mildly* spicy food")[cite: 1823].
-    * [cite_start]**Delete/Invalidate:** If the new info contradicts old info, remove the stale memory[cite: 1825].
+    * **Create:** If the insight is novel.
+    * **Update:** If the insight refines existing knowledge (e.g., "User likes spicy food" -> "User likes *mildly* spicy food").
+    * **Delete/Invalidate:** If the new info contradicts old info, remove the stale memory.
 
 ### 3. Retrieval (Finding Context)
 * **Concept:** Fetching the right memory at the right time.
 * **Scoring Dimensions:** Do not rely on Semantic Similarity alone. Use a **Blended Score**:
-    1.  [cite_start]**Relevance:** Vector similarity to the current query[cite: 2019].
-    2.  [cite_start]**Recency:** Favor newer memories over older ones[cite: 2020].
-    3.  [cite_start]**Importance:** Weight memories based on their significance (defined at generation time)[cite: 2021].
+    1.  **Relevance:** Vector similarity to the current query.
+    2.  **Recency:** Favor newer memories over older ones.
+    3.  **Importance:** Weight memories based on their significance (defined at generation time).
 
 ## Memory Types
 
 ### Declarative Memory ("Knowing What")
-* [cite_start]**Definition:** Facts, figures, and user details (e.g., "My anniversary is October 26th") [cite: 1544-1546].
-* [cite_start]**Storage:** Best stored in **Vector Databases** (for semantic search) or **Knowledge Graphs** (for relationship mapping) [cite: 1569-1571].
+* **Definition:** Facts, figures, and user details (e.g., "My anniversary is October 26th").
+* **Storage:** Best stored in **Vector Databases** (for semantic search) or **Knowledge Graphs** (for relationship mapping).
 
 ### Procedural Memory ("Knowing How")
-* **Definition:** Strategies and workflows. [cite_start]The agent remembers *how* it successfully solved a problem in the past [cite: 1548-1550].
-* [cite_start]**Application:** Used to inject a "playbook" of successful steps into the prompt for complex tasks[cite: 2171].
+* **Definition:** Strategies and workflows. The agent remembers *how* it successfully solved a problem in the past.
+* **Application:** Used to inject a "playbook" of successful steps into the prompt for complex tasks.
 
 ## Best Practices
-* **Asynchronous Generation:** Memory generation is expensive. Always run the Extraction and Consolidation steps in the **background** after the agent has responded to the user. [cite_start]Never block the user interface [cite: 1998-1999].
-* **Provenance:** Track the "Source Reliability" of every memory. [cite_start]A memory derived from explicit user input ("I am vegan") is higher trust than one inferred from conversation ("User asked about salads") [cite: 1853-1854].
+* **Asynchronous Generation:** Memory generation is expensive. Always run the Extraction and Consolidation steps in the **background** after the agent has responded to the user. Never block the user interface.
+* **Provenance:** Track the "Source Reliability" of every memory. A memory derived from explicit user input ("I am vegan") is higher trust than one inferred from conversation ("User asked about salads").
